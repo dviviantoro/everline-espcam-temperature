@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP32-CAM Test · Web Flasher</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --paper: #f2efe8; --card: #fbfaf6; --ink: #17151c; --muted: #5d5966; --line: #cfc9bc;
+    --heat: linear-gradient(90deg, #1b1464, #7a1fa2, #d6336c, #f76707, #ffd43b);
+    --display: "Big Shoulders Display", Impact, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    font: 16px/1.6 "IBM Plex Sans", sans-serif;
+  }
+  .ramp { height: 10px; background: var(--heat); }
+  main { max-width: 760px; margin: 32px auto; padding: 0 16px; }
+  section, header {
+    background: var(--card); border: 2px solid var(--ink); padding: 24px; margin-bottom: 20px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  h1 { font: 800 clamp(48px, 11vw, 92px)/.92 var(--display); text-transform: uppercase; margin: 0 0 12px; }
+  h2 { font: 800 30px/1 var(--display); text-transform: uppercase; margin: 0 0 14px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  code { font-family: var(--mono); font-size: .92em; }
+  button {
+    font: 800 26px var(--display); text-transform: uppercase; letter-spacing: .04em;
+    color: #fff; background: var(--ink); border: 0; padding: 14px 34px; cursor: pointer;
+    border-bottom: 6px solid; border-image: var(--heat) 1;
+  }
+  button:hover { transform: translateY(-2px); }
+  button:focus-visible { outline: 3px solid #d6336c; outline-offset: 3px; }
+  ol { padding-left: 20px; margin: 0; }
+  li { margin-bottom: 6px; }
+  .wires { list-style: none; padding: 0; margin: 0 0 14px; font-family: var(--mono); }
+  .wires li { display: grid; grid-template-columns: 5.5em 1fr 5.5em; align-items: center; gap: 12px; }
+  .wires li span:last-child { text-align: right; }
+  .wires i { height: 6px; background: var(--c); border-radius: 3px; }
+  .head { color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="ramp"></div>
+<main>
+  <header>
+    <h1>ESP32-CAM<br>Test Flasher</h1>
+    <p>Installs the camera and MLX90614 temperature test firmware on an AI-Thinker ESP32-CAM, straight from your browser.</p>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Install firmware</button>
+      <p slot="unsupported"><strong>This browser can't flash.</strong> Use Chrome or Edge on a computer.</p>
+      <p slot="not-allowed"><strong>Flashing needs HTTPS.</strong> Open this page over a secure connection.</p>
+    </esp-web-install-button>
+  </header>
+
+  <section>
+    <h2>Flash it</h2>
+    <ol>
+      <li>Plug in the board. With an ESP32-CAM-MB base board that is all. With a USB-serial adapter, wire <code>5V</code>, <code>GND</code>, <code>TX→U0R</code>, <code>RX→U0T</code>, connect <code>IO0</code> to <code>GND</code> and press reset.</li>
+      <li>Press <strong>Install firmware</strong> and pick the serial port.</li>
+      <li>When it finishes, remove the <code>IO0</code> jumper if you used one, then press reset.</li>
+    </ol>
+    <p class="muted">No port in the list? Install the driver for your USB chip (often CH340), and close any other serial monitor.</p>
+  </section>
+
+  <section>
+    <h2>Wire the sensor</h2>
+    <ul class="wires">
+      <li class="head"><span>MLX90614</span><span></span><span>ESP32-CAM</span></li>
+      <li style="--c:#e03131"><span>VIN</span><i></i><span>3V3</span></li>
+      <li style="--c:#17151c"><span>GND</span><i></i><span>GND</span></li>
+      <li style="--c:#f08c00"><span>SCL</span><i></i><span>IO14</span></li>
+      <li style="--c:#2f9e44"><span>SDA</span><i></i><span>IO13</span></li>
+    </ul>
+    <p class="muted">For 3 V sensor boards such as the common GY-906. Take the SD card out, it shares these pins. The sensor is optional: the camera test runs without it.</p>
+  </section>
+
+  <section>
+    <h2>See the results</h2>
+    <p>Join the Wi-Fi network <code>ESP32-CAM-Test</code> (password <code>esp32cam123</code>) and open <code>http://192.168.4.1/</code> for live video and temperature.</p>
+    <p>Self-test results print on the serial port at 115200 baud: choose <strong>Logs &amp; Console</strong> in the install dialog, then press reset.</p>
+    <p class="muted">For testing only. Not a medical thermometer.</p>
+  </section>
+</main>
+</body>
+</html>
