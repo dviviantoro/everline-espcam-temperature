@@ -6,6 +6,7 @@
 #include "config.h"
 #include "mlx90614.h"
 #include "selftest.h"
+#include "serial_link.h"
 #include "web_ui.h"
 
 static IPAddress address;
@@ -59,7 +60,7 @@ static void printTemperature() {
 }
 
 void setup() {
-  Serial.begin(115200);
+  Serial.begin(SERIAL_BAUD);
   delay(1000);
   Serial.println("\nESP32-CAM test firmware");
 
@@ -81,7 +82,14 @@ void setup() {
 }
 
 void loop() {
-  switch (Serial.read()) {
+  int command = Serial.read();
+  if (command < 0) {
+    delay(5);
+    return;
+  }
+  if (serialLinkCommand(command)) return;  // browser viewer
+
+  switch (command) {
     case 't': runSelfTest(); break;
     case 'i': printBoardInfo(); break;
     case 'm': printTemperature(); break;
@@ -93,5 +101,4 @@ void loop() {
     case 'r': ESP.restart(); break;
     case 'h': printHelp(); break;
   }
-  delay(20);
 }

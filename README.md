@@ -27,9 +27,24 @@ pio device monitor
 ### From the browser
 
 The GitHub Pages site built from this repository installs the firmware with no
-tools, using Chrome or Edge on a computer. Every push to `main` rebuilds it
-(`.github/workflows/flasher.yml`). In the repository settings, Pages must have
+tools, using Chrome or Edge on a computer. Every push to `main` or `master`
+rebuilds it (`.github/workflows/flasher.yml`). In the repository settings, Pages must have
 **Source** set to **GitHub Actions**.
+
+## Viewer over USB
+
+The same page shows the camera stream, takes full-size photos and displays the
+temperature. Keep the board on USB and press **Connect board**. Close other
+serial monitors first, because only one program can use the port.
+
+To try it without publishing:
+
+```sh
+python3 -m http.server -d web 8000   # then open http://localhost:8000
+```
+
+Brave blocks USB serial by default; enable
+`brave://flags/#brave-web-serial-api`. The serial speed is 921600 baud.
 
 ## MLX90614 wiring
 

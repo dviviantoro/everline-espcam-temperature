@@ -4,7 +4,7 @@ name: Firmware flasher
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir site
-          cp web/index.html .pio/build/esp32cam/firmware.factory.bin site/
+          cp web/index.html web/viewer.js .pio/build/esp32cam/firmware.factory.bin site/
           sed "s/__VERSION__/${GITHUB_SHA::7}/" web/manifest.json > site/manifest.json
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

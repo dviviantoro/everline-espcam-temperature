@@ -6,3 +6,4 @@
 include/secrets.h
 site/
 .DS_Store
+src/idf_component.yml

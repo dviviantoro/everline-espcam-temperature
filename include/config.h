@@ -14,6 +14,10 @@
 #define AP_SSID       "ESP32-CAM-Test"
 #define AP_PASSWORD   "esp32cam123"  // at least 8 characters
 
+// USB serial speed, fast enough to carry video to the browser viewer. If you
+// change it, change BAUD in web/viewer.js and monitor_speed in platformio.ini.
+#define SERIAL_BAUD   921600
+
 // Frames measured per resolution in the self-test.
 #define TEST_FRAMES   10
 
